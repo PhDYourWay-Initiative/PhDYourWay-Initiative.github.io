@@ -22,9 +22,9 @@ title_separator          : "|"
 subtitle                 : "Breaking down barriers to PhD opportunities" # site tagline that appears below site title in masthead
 name                     : 
 description              : "Site for PhDYourWay Events and Resources centred on maths PhD opportunties in the UK"
-url                      : "https://phdyourway.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : "https://phdyourway-initiative.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : "phdyourway/phdyourway.github.io" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
+repository               : "phdyourway-initiative/phdyourway-initiative.github.io" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 teaser                   : https://github.com/Phlow/feeling-responsive  # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 
 # Kat Inserted Colours
