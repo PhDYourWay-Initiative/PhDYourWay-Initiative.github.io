@@ -359,4 +359,5 @@ defaults:
       sidebar:
         title: ""
 
-
+footer_scripts:
+  - /assets/js/glossary.js

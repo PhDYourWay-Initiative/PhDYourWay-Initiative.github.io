@@ -1,0 +1,88 @@
+/* Glossary styles */
+.glossary-nav {
+  margin-bottom: 20px;
+
+  a {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-right: 5px;
+    background-color: $quaternary-color;
+    color: $darker-gray;
+    text-decoration: none;
+    border-radius: 5px;
+
+    &:hover {
+      background-color: $quaternary-color-dark;
+    }
+  }
+
+  .disabled {
+    color: $primary-color-light;
+    cursor: default;
+  }
+}
+
+.glossary {
+  h2 {
+    margin-top: 30px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $quaternary-color-dark;
+  }
+}
+
+.term {
+  margin-bottom: 20px;
+
+  h3 {
+    margin-bottom: 5px;
+    cursor: pointer;
+    position: relative;
+
+    &::after {
+      content: "\25BC";
+      position: absolute;
+      right: 0;
+      font-size: 12px;
+      transition: transform 0.3s;
+    }
+
+    &.active::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  .term-details {
+    display: none;
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 2px solid $primary-color;
+
+    &.show {
+      display: block;
+    }
+  }
+}
+
+.pronunciation {
+  font-style: italic;
+  color: $primary-color-light;
+  margin-bottom: 2px;
+}
+
+.definition {
+  margin-bottom: 5px;
+}
+
+.etymology {
+  font-size: 14px;
+  color: $primary-color-light;
+  margin-bottom: 2px;
+}
+
+.related-terms {
+  font-size: 14px;
+
+  em {
+    font-style: italic;
+  }
+}

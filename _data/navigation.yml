@@ -9,11 +9,16 @@ main:
       url: "/about-us/who"
     - title: "Mission Statement"
       url: "/about-us/mission/"
-    - title: "ResearchYourWay"
-      url: "/about-us/ResearchYourWay/"
 
   - title: "Events"
     url: "/events"
+
+  - title: "ResearchYourWay"
+    sublinks: 
+    - title: "About the Scale-up"
+      url: "/ResearchYourWay/About"
+    - title: "Evaluation"
+      url: "/ResearchYourWay/Evaluation"
 
 
   - title: "Resources"
