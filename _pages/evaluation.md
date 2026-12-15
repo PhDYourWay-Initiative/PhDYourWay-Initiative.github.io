@@ -1,7 +1,7 @@
 ---
 layout: splash
 title: "Evaluation"
-permalink: "/ResearchYourWay/evaluation"
+permalink: "/ResearchYourWay/Evaluation"
 toc: false
 header:
   overlay_image: /assets/img/stock/Books4.jpg

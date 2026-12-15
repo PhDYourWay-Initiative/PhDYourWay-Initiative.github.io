@@ -14,6 +14,7 @@ main:
     url: "/events"
 
   - title: "ResearchYourWay"
+    url: "/ResearchYourWay/About"
     sublinks: 
     - title: "About the Scale-up"
       url: "/ResearchYourWay/About"
