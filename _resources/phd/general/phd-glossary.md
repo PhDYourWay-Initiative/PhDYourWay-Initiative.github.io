@@ -41,19 +41,19 @@ _Welcome to the PhD Glossary! This page provides definitions and explanations fo
     {% for item in glossary_terms %}
       {% assign first_letter = item.term | slice: 0, 1 | upcase %}
       {% if first_letter == letter %}
-        <div class="term">
-          <h3>{{ item.term }}</h3>
+        <details class="term">
+          <summary>{{ item.term }}</summary>
           <div class="term-details">
             <p class="pronunciation">{{ item.pronunciation }}</p>
             <p class="definition">{{ item.definition }}</p>
             {% if item.etymology %}
-              <p class="etymology">Etymology: {{ item.etymology }}</p>
+              <p class="etymology"><em>Etymology: {{ item.etymology }}</em></p>
             {% endif %}
             {% if item.related_terms %}
-              <p class="related-terms">Related terms: {% for term in item.related_terms %}<em>{{ term }}</em>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+              <p class="related-terms"><b>Related terms</b>: {% for term in item.related_terms %}<em>{{ term }}</em>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
             {% endif %}
           </div>
-        </div>
+        </details>
       {% endif %}
     {% endfor %}
   {% endfor %}

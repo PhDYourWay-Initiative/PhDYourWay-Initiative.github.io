@@ -1,4 +1,6 @@
 /* Glossary styles */
+
+// A–Z letter bar
 .glossary-nav {
   margin-bottom: 20px;
 
@@ -17,11 +19,15 @@
   }
 
   .disabled {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-right: 5px;
     color: $primary-color-light;
     cursor: default;
   }
 }
 
+// Letter section headings
 .glossary {
   h2 {
     margin-top: 30px;
@@ -30,43 +36,52 @@
   }
 }
 
+// Each term (a <details> dropdown)
 .term {
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 
-  h3 {
-    margin-bottom: 5px;
+  summary {
+    font-family: $header-font-family;  
+    font-size: 1.25em;
+    font-weight: bold;
     cursor: pointer;
+    list-style: none;   // hide the browser's default triangle
     position: relative;
 
+    &::-webkit-details-marker {
+      display: none;    // Safari's default triangle
+    }
+
     &::after {
-      content: "\25BC";
+      content: "\25B2";
       position: absolute;
       right: 0;
       font-size: 12px;
       transition: transform 0.3s;
     }
+  }
 
-    &.active::after {
-      transform: rotate(180deg);
-    }
+  &[open] summary::after {
+    transform: rotate(180deg);
   }
 
   .term-details {
-    display: none;
+    margin-top: 5px;
     margin-left: 15px;
     padding-left: 15px;
     border-left: 2px solid $primary-color;
 
-    &.show {
-      display: block;
+    p {
+      margin-top: 0;
+      margin-bottom: 2px;
     }
   }
 }
 
+// Text inside each term
 .pronunciation {
   font-style: italic;
   color: $primary-color-light;
-  margin-bottom: 2px;
 }
 
 .definition {
@@ -76,7 +91,6 @@
 .etymology {
   font-size: 14px;
   color: $primary-color-light;
-  margin-bottom: 2px;
 }
 
 .related-terms {
