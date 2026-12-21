@@ -29,15 +29,8 @@ inside_row:
     alt: "Venn diagram of careers outside a university, with three overlapping circles: research roles, communication roles and support roles"
     title: "Outside a university"
     excerpt: |
-      Some roles within academia have a one-to-one match in industry, but a PhD is valued in a variety of sectors including Business, Industry, and Government (BIG) as well as schools and charities.
- 
-      * **Research roles:** industry R&D, national labs, machine learning and AI researcher, clinician, research engineer, national lab scientist, cryptographer
-      * **Communication roles:** teacher, journalist, museum educator, technical writer, presenter or broadcaster, private tutor
-      * **Support roles:** research funder programme manager, grants officer, regulatory affairs officer, learned society staff, science recruitment conulstant, programme manager, project manager
-      * **Research & Communication roles**: science policy advisor, think tank researcher, data journalist
-      * **Research & Support roles**: government analyst, consultant, actuary/risk analyst, data engineer, patent attourney
-      * **Communications & Support roles**: journal editor, careers advisor, public engagement officer, press officer, corporate trainer
-      * **no obvious priority roles**: spin-out founder, innovation lead, medical science liason, technical product manager
+      
+      
 ---
 
 If you're thinking about doing a PhD, or you're close to finishing one, you may have had the dreaded question _"So what are you going to do next?"_  People may often assume that you're going to end up teaching your discipline, but there are so many possible avenues available to someone with a PhD. This page comes with the natural caveat that this is not an exhaustive list, and it's also assuming that you're interested in careers realted in some way to your PhD studies.
@@ -75,7 +68,52 @@ If you've never thought about it, it might seem like staying inside of a univers
  
 Once you've had a think about the above questions, have a look at the possible job titles we've pulled together! Remember, there are no right answers, and your priorities may change over time. 
 
-{% include feature_row id="inside_row"  %}
+### Inside a university
+
+Within Universities there are so many additional roles outside of the lecturers you have intereacted with. Alongside academic jobs there are many roles that keep research and teaching running!
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; margin-bottom: 3rem;">
+  <a href="/assets/img/Post-PhD/Inside University.png" style="flex: 2 1 400px;">
+    <img src="/assets/img/Post-PhD/Inside University.png"
+         alt="Venn diagram of careers inside a university, with three overlapping circles: research roles, communication roles and support roles"
+         style="width: 100%; height: auto;">
+  </a>
+<div style="flex: 1 1 240px;" markdown="1">
+
+* **Research roles** e.g. industry Resarch & Developer or cryptographer
+* **Communication roles** e.g. journalist or museum educator
+* **Support roles** e.g grants officer or learned society staff
+* **Research & Communication roles** e.g. science policy advisor or data journalist
+* **Research & Support roles** e.g. actuary/risk analyst or patent attourney
+* **Communications & Support roles**: journal editor or press officer
+* **no obvious priority roles**: spin-out founder or technical product manager
+
+</div>
+</div>
+
+### Outside a university 
+
+Some roles within academia have a one-to-one match in industry, but a PhD is valued in a variety of sectors including Business, Industry, and Government (BIG) as well as schools and charities.
+ 
+<div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: 2rem; margin-bottom: 3rem;">
+  <a href="/assets/img/Post-PhD/Outside University.png" style="flex: 2 1 400px;">
+    <img src="/assets/img/Post-PhD/Outside University.png"
+         alt="Venn diagram of careers outside a university, with three overlapping circles: research roles, communication roles and support roles"
+         style="width: 100%; height: auto;">
+  </a>
+  <div style="flex: 1 1 240px;" markdown="1">
+
+
+
+* **Research roles** e.g. postdocs or research fellows
+* **Communication roles** e.g. teaching fellows or lab demonstrators
+* **Support roles** e.g. Professional Research Investment & Strategy Managers (PRISM) or finance officer
+* **Research & Teaching roles** e.g. research & teaching academic or education researcher
+* **Research & Support roles** e.g. facilities manager or research technical professional
+* **Communications & Support roles** e.g. teaching librarian or press officer
+* **no obvious priority roles** e.g. knowledge transfer partnership or policy engagement manager
+
+</div>
+</div>
 
 # What to do next?
 If you have an idea of the sorts of roles you're interested in, we have some tips for what to do next.
