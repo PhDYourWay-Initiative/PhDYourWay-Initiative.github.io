@@ -9,119 +9,106 @@ related: false
 hide_meta: true
 author: kat
 toc: false
-# updated: 2026-12-15
-published: false
+updated: 2026-12-21
+#published: false
 inside_row:
   - image_path: /assets/img/Post-PhD/Inside University.png
     alt: "Venn diagram of careers inside a university, with three overlapping circles: research roles, communication roles and support roles"
     title: "Inside a university"
     excerpt: |
-      Universities employ far more than lecturers! Alongside academic jobs, there are lots of roles that keep research and teaching running.
+      Within Universities there are so many additional roles outside of the lecturers you have intereacted with. Alongside academic jobs there are many roles that keep research and teaching running!
  
-      * **Research:** postdocs, research fellows, research-focused academics
-      * **Communication:** teaching fellows, teaching-focused academics
-      * **Support:** research development, grant management, doctoral colleges
-      * **In the overlaps:** research software engineers, outreach and public engagement, knowledge transfer
-outside_row:
+      * **Research roles:** postdocs, research fellows, research-focused academics, clinical research fellow
+      * **Communication roles:** teaching fellows, teaching-focused academics, lab demonstrators
+      * **Support roles:** research development, grant management, doctoral colleges, Professional Research Investment & Strategy Managers, Centre mangers, Finance officers, impact officers
+      * **Research & Teaching:** Research & Teaching Academic, education researcher
+      * **Research & Support roles**: research software engineers, Facilities manager, technicians, data stewards, research technical professionals
+      * **Communications & Support roles**: researcher development, outreach officer, teaching librarian, widening participation officer, public engagement manager, media & press officers
+      * **no obvious priority roles**: Knowledge transfer partnerships, Innovation Research Associate, Policy Engagement Manager
   - image_path: /assets/img/Post-PhD/Outside University.png
     alt: "Venn diagram of careers outside a university, with three overlapping circles: research roles, communication roles and support roles"
     title: "Outside a university"
     excerpt: |
-      Your PhD skills are valued in lots of sectors, from industry and government to schools and charities.
+      Some roles within academia have a one-to-one match in industry, but a PhD is valued in a variety of sectors including Business, Industry, and Government (BIG) as well as schools and charities.
  
-      * **Research:** industry R&D, national labs, machine learning and AI
-      * **Communication:** teaching, science journalism, museums
-      * **Support:** research funders, learned societies, project management
-      * **In the overlaps:** government analysts, science policy, spin-out founders
+      * **Research roles:** industry R&D, national labs, machine learning and AI researcher, clinician, research engineer, national lab scientist, cryptographer
+      * **Communication roles:** teacher, journalist, museum educator, technical writer, presenter or broadcaster, private tutor
+      * **Support roles:** research funder programme manager, grants officer, regulatory affairs officer, learned society staff, science recruitment conulstant, programme manager, project manager
+      * **Research & Communication roles**: science policy advisor, think tank researcher, data journalist
+      * **Research & Support roles**: government analyst, consultant, actuary/risk analyst, data engineer, patent attourney
+      * **Communications & Support roles**: journal editor, careers advisor, public engagement officer, press officer, corporate trainer
+      * **no obvious priority roles**: spin-out founder, innovation lead, medical science liason, technical product manager
 ---
 
-If you're thinking about doing a PhD, or you're close to finishing one, you may have had the dreaded question _"So what are you going to do with that then?"_  People may often assume that you're going to end up teaching your discipline, but there are so many possible avenues available to someone with a PhD. This page comes with the natural caveat that this is not an exhastuive list, and it's also assuming that you're interested in careers in and around your PhD studies.
-## Mapping your options
+If you're thinking about doing a PhD, or you're close to finishing one, you may have had the dreaded question _"So what are you going to do next?"_  People may often assume that you're going to end up teaching your discipline, but there are so many possible avenues available to someone with a PhD. This page comes with the natural caveat that this is not an exhaustive list, and it's also assuming that you're interested in careers realted in some way to your PhD studies.
+
+# Mapping your options
  
 One way to think about post-PhD careers is to ask two questions:
  
-1. **What kind of work do you want to do?** Most jobs involve some mix of **research** (discovering new things), **communication** (teaching and explaining ideas), and **support** (helping other people's work succeed).
-2. **Where do you want to do it?** Inside a university, or outside one?
+1. **What kind of work do you want to prioritise?** 
+2. **Where do you want to do it?** 
  
-We've mapped out some common roles using these questions. Lots of jobs mix more than one kind of work, so they sit in the overlaps.
- 
-**This is a rough guide, not a rulebook!** Real jobs are messier than any diagram: the same job title can involve very different work depending on the employer, and many roles could sit in more than one place. Use these maps as a starting point for exploring, and don't worry if your dream job doesn't fit neatly into a circle.
+**This is a rough guide, not a rulebook!** We've mapped out some of the possible job titles that may suit depending on your answer to the above two questions. Keep in mind this is one of the many choices you'll have to make, and these questions don't touch on things like security or salary, or many other factors you might want to consider when looking for your next role. Use this as a starting point for you to start exploring. 
 {: .notice}
  
-{% include feature_row id="inside_row" type="left" %}
  
-{% include feature_row id="outside_row" type="right" %}
+### 1. What kind of work do you want to prioritise?
  
-## How to work out what's right for you
+Thinking back over your PhD, which elements did you enjoy the most?
  
-There's no single "right" career after a PhD, but here are some ways to start narrowing things down.
- 
-### 1. Which circle are you drawn to?
- 
-Think back over your PhD. Which parts did you enjoy most, and which did you put off?
- 
-- **Research:** Do you love getting stuck into a hard problem for weeks at a time? Do you get excited by being the first person to find something out?
+- **Research:** Do you enjoy getting stuck into a hard problem for weeks at a time, or get excited by being the first person to find something out?
 - **Communication:** Did you enjoy teaching, tutoring, giving talks, or outreach? Do you like explaining ideas so that they click for other people?
-- **Support:** Did you enjoy organising things, like running a seminar series or a conference? Do you get satisfaction from helping other people's work succeed?
+- **Support:** Did you enjoy organising things, like running a seminar series or a conference? Do you get more satisfaction from planning the project rather than delivering it, or enjoy helping other people's work succeed?
  
-Most people are drawn to more than one, which is exactly why the overlaps are so interesting!
+Many of the jobs inside of university will have one of these three areas as a priority, though very few won't have at least some element of all three. Knowing that you'd rather prioritise teaching over research, or vice versa can help you narrow down your choice of possible jobs. 
  
 ### 2. Inside or outside a university?
  
-Some questions to think about:
+If you've never thought about it, it might seem like staying inside of a university system is the only option, but there are many roles available for PhD graduates outside of their institutions. Leaving academia does typically come with a shift in priorities, so it's good to think about how important the following aspects are to you, to inform your decision:
  
-- **Freedom:** How important is it to choose what you work on?
+- **Freedom:** Do you want to choose the direction of your work, or are you happy being led by a larger team?
 - **Stability:** Would you rather have a permanent contract sooner, or are you happy with fixed-term contracts for a while?
 - **Location:** Are you able (and happy) to move cities or countries for a job?
 - **Pace:** Do you prefer long, deep projects, or seeing results quickly?
 - **Pay:** How much does salary matter to you right now? Pay varies a lot between sectors, especially early on.
  
-There are no right answers here, and your priorities may change over time.
+Once you've had a think about the above questions, have a look at the possible job titles we've pulled together! Remember, there are no right answers, and your priorities may change over time. 
+
+{% include feature_row id="inside_row"  %}
+
+# What to do next?
+If you have an idea of the sorts of roles you're interested in, we have some tips for what to do next.
+
+###  Talk to people
  
-### 3. Talk to people
+Most people are happy to have a short chat about their job, and it's the best way to find out what a role is *really* like. It's also useful to ask about the career path they took to get there, since there might be many possible avenues to get where you want to go. 
  
-Most people are happy to have a short chat about their job, and it's the best way to find out what a role is *really* like.
- 
-- Ask your supervisor, colleagues, and friends who've left academia
+- Ask your supervisor, colleagues, and friends who've already finished their PhDs about their career paths
 - Look up alumni from your department or university on LinkedIn
 - Chat to people at conferences, careers fairs, and industry events
+- Have a look through your universities careers service
+- Don't forget to take a look at our other pages
+
+###  Try things out
  
-**Good questions to ask:** What does a typical week look like? What do you enjoy most, and least? How did you get into this job? What would you do differently?
- 
-### 4. Try things out
- 
-Short experiences are a great way to test the waters, during or after your PhD:
+Once you start applying you might feel like you're closing off other doors, but all types of experience will help build your portfolio. A great way to test the waters is to take on some short experiences - during or after your PhD: 
  
 - **Internships and placements** in industry, government, or policy
-- **Teaching, tutoring, or demonstrating**
+- **Research Visits** to academics in related but not identical fields or institutions
+- **Teaching, tutoring, or demonstrating** in academia or to school students
 - **Outreach and public engagement** events
 - **Organising** a seminar series, reading group, or conference
 - **Side projects**, like writing a blog, contributing to open-source software, or entering a data science competition
  
-### 5. Use the support available
- 
+### Use the support available
+
 - **Your university careers service:** most support PhD students and postdocs, not just undergraduates!
 - **[Vitae](https://vitae.ac.uk):** careers resources written specifically for researchers
-- **[Prospects](https://www.prospects.ac.uk):** detailed profiles of hundreds of jobs, including typical salaries and entry routes
+- **[Prospects](https://www.prospects.ac.uk):** covers oppoprtunities in industry, postgraduate stiduies and entry-level schemes
+- **[Jobs](https://www.jobs.ac.uk):** covers roles in higher education and research - be careful because they also have PhD posts (unless you're planning on going round again!)
+- **Don't forget our other post-doc advice pages** which are still being built so if there's anything you'd like to see you can [contact us](/contact)
  
-## Your PhD skills, translated
- 
-When you apply for jobs outside academia, employers may not know what a PhD involves. It helps to describe your experience in terms of skills they recognise:
- 
-| What you did in your PhD | How you might describe it |
-|---|---|
-| Completed a multi-year research project | Managed a long-term project independently, from planning to delivery |
-| Solved problems nobody had solved before | Tackled complex, open-ended problems with no clear answer |
-| Wrote code, models, or simulations | Developed software and analysed large datasets |
-| Wrote a thesis and papers | Wrote clear, detailed technical reports for expert audiences |
-| Gave conference talks and seminars | Presented complex ideas to a range of audiences |
-| Taught tutorials or marked work | Explained technical topics clearly and gave constructive feedback |
-| Collaborated with other researchers | Worked in teams across different organisations and disciplines |
-| Organised a seminar series or event | Planned and coordinated events and managed stakeholders |
-| Dealt with failed experiments and rejected papers | Showed resilience and adapted to setbacks |
- 
-**Use examples and results.** Instead of "I'm good at coding", try "I wrote a Python package to simulate X, which cut analysis time from days to hours and is now used by three research groups."
-{: .notice}
- 
-**You don't have to decide forever.** Careers aren't one-way streets. People move between academia, industry, government, and teaching throughout their careers, and the skills you build in one place will help you in the next.
+
+No matter what you do next, remember **you don't have to decide forever.** Careers aren't one-way streets and people move between academia, industry, government, and teaching throughout their careers. The the skills you build in one place will help you in the next.
 {: .notice--success}
