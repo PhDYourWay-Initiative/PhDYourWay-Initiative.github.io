@@ -17,6 +17,9 @@ header:
 excerpt: ""
 ---
 
-Coming soon 
+Finishing a PhD opens up lots of doors, inside and outside academia. These pages will help you work out your options, understand how academic careers work, and find and apply for your next role.
+
+New to all this? Start with **Career options after a PhD**.
+
 
 {% include child-cards.html %}
