@@ -39,9 +39,3 @@ research:
 updated: 06/09/2026
 ---
 
-
-## Deadline
-To be considered for scholarships for Sept 2026 start applicants need to apply by **11 January 2026**
-
-## students
-~ 90

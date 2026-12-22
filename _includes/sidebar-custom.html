@@ -4,22 +4,37 @@
   {%- assign unis = site.universities | sort: "short" -%}
 
   <nav class="pyw-unilist" aria-label="All universities">
-    <h3 class="pyw-unilist__title">
-        <a href="{{ '/resources/phd/maths/applying-maths/all-universities/' | relative_url }}">All universities</a>
-      </h3>
+    <details class="pyw-unilist__toggle" open>
+    <summary><h3 class="pyw-unilist__title">All universities</h3></summary>
 
     <ul class="pyw-unilist__items">
       {%- for u in unis -%}
-        <li>
+        {%- comment -%} No research groups listed yet = under construction {%- endcomment -%}
+        <li{% unless u.research.size > 0 %} class="pyw-unilist__empty"{% endunless %}>
           {%- if u.url == page.url -%}
-            <span class="pyw-unilist__current" aria-current="page">{{ u.short }}</span>
+            <span class="pyw-unilist__current" aria-current="page">{{ u.short }}{% unless u.research.size > 0 %}<span class="sr-only"> (under construction)</span>{% endunless %}</span>
           {%- else -%}
-            <a href="{{ u.url | relative_url }}">{{ u.short }}</a>
+            <a href="{{ u.url | relative_url }}">{{ u.short }}{% unless u.research.size > 0 %}<span class="sr-only"> (under construction)</span>{% endunless %}</a>
           {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
 
-    <p class="pyw-unilist__count">{{ unis.size }} total universities </p>
+    <p class="pyw-unilist__key">Grey = page under construction</p>
+    <p class="pyw-unilist__count">
+      <a href="{{ '/resources/phd/maths/applying-maths/all-universities/' | relative_url }}">View all {{ unis.size }} universities</a>
+    </p>
+    </details>
+  <script>
+    /* Start open beside the page, closed when the sidebar stacks on top.
+       1024px matches $large in _variables.scss. */
+    (function () {
+      var list = document.querySelector(".pyw-unilist__toggle");
+      var wide = window.matchMedia("(min-width: 1024px)");
+      function sync() { list.open = wide.matches; }
+      sync();
+      wide.addEventListener("change", sync);
+    })();
+  </script>
   </nav>
 {%- endif -%}

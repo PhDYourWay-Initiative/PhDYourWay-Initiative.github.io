@@ -1,8 +1,8 @@
-{%- assign unis = site.universities | sort: "title" -%}
+{%- assign unis = site.universities | sort: "short" -%}
 
 <ul class="pyw-unis">
 {%- for u in unis %}
-  <li class="pyw-uni" id="uni-{{ u.short | slugify }}">
+  <li class="pyw-uni{% unless u.research.size > 0 %} pyw-uni--empty{% endunless %}" id="uni-{{ u.short | slugify }}">
     <a href="{{ u.url | relative_url }}">
       {%- if u.logo %}
         <img class="pyw-uni__logo" src="{{ u.logo | relative_url }}" alt="">
@@ -12,6 +12,9 @@
         <span class="pyw-uni__city">
           <i class="fas fa-location-dot" aria-hidden="true"></i>{{ u.city }}
         </span>
+        {%- unless u.research.size > 0 %}
+          <span class="pyw-uni__status">Under construction</span>
+        {%- endunless %}
       </span>
     </a>
   </li>

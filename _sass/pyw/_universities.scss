@@ -262,6 +262,11 @@
 
 /* University Cards */
 
+/* Greys for universities whose pages are under construction */
+$empty-uni-text: #666;
+$empty-uni-background: #ececec;
+$empty-uni-border: #bbb;
+
    .pyw-unis {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -328,6 +333,28 @@
     }
   }
   
+  /* Pages with no research groups listed yet */
+  .pyw-uni--empty {
+    background: $empty-uni-background;
+    border-inline-start-color: $empty-uni-border;
+    box-shadow: none;
+
+    .pyw-uni__logo { filter: grayscale(1); opacity: 0.6; }
+    .pyw-uni__city i { color: inherit; }
+  }
+
+  .page__content .pyw-uni--empty .pyw-uni__name,
+  .page__content .pyw-uni--empty .pyw-uni__city,
+  .page__content .pyw-uni__status {
+    color: $empty-uni-text;
+  }
+
+  .page__content .pyw-uni__status {
+    font-family: $sans-serif;
+    font-size: 0.7rem;
+    font-style: italic;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .pyw-uni { transition: none; }
   }
@@ -413,28 +440,50 @@
    .pyw-unilist {
     font-family: $sans-serif;
   }
-  
-  .pyw-unilist__title {
-    margin: 0 0 0.6em;
-    padding-bottom: 0.35em;
+
+  .pyw-unilist__toggle > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5em 0.25em 0.5em 0;
     border-bottom: 2px solid $primary-color;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "";
+      flex: none;
+      width: 0.5em;
+      height: 0.5em;
+      border-right: 2px solid $secondary-color;
+      border-bottom: 2px solid $secondary-color;
+      transform: rotate(45deg);
+    }
+
+    &:hover .pyw-unilist__title { color: $secondary-color; }
+
+    &:focus-visible {
+      outline: 2px solid $secondary-color;
+      outline-offset: -2px;
+    }
+  }
+
+  .pyw-unilist__toggle[open] > summary {
+    margin-bottom: 0.6em;
+
+    &::after { transform: rotate(-135deg); }
+  }
+  
+  .sidebar .pyw-unilist__title {
+    margin: 0;
     font-family: $serif;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: $primary-color;
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      font-family: $serif; 
-  
-      &:hover {
-        color: $secondary-color;
-        text-decoration: none;
-      }
-    }
   }
   
   .pyw-unilist__items {
@@ -443,6 +492,11 @@
     list-style: none;
     columns: 2;
     column-gap: 1em;
+
+    /* Use the full width when the sidebar stacks on top */
+    @include breakpoint(max-width $large - 1px) {
+      columns: 9em auto;
+    }
   
     li {
       padding: 0.25em 0;
@@ -481,6 +535,18 @@
     color: $primary-color;
   }
   
+  .pyw-unilist__empty a,
+  .pyw-unilist__empty .pyw-unilist__current {
+    color: $empty-uni-text;
+  }
+
+  .sidebar .pyw-unilist__key {
+    margin: 0.9em 0 0;
+    font-size: 0.68rem;
+    font-style: italic;
+    color: $empty-uni-text;
+  }
+
   .pyw-unilist__count {
     margin: 0.9em 0 0;
     padding-top: 0.6em;
@@ -490,4 +556,4 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: $muted-text-color;
-  } 
+  }

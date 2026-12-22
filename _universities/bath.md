@@ -32,8 +32,3 @@ research:
 updated: 2026-08-27
 ---
 
-## Deadlines
-Rolling deadlines for the CDT with most offers made by mid-march. University funding deadlines vary. 
-
-## Students
-100+ between the CDT and department. 

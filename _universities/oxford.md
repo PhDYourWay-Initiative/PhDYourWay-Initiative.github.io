@@ -4,9 +4,13 @@ short: "Oxford"
 city: "Oxford"
 lat: 51.754814
 lng: -1.254367
-website: "https://www.ox.ac.uk/admissions/graduate/courses/dphil-mathematics"
-campus_type: [city]
-updated: 06/09/2026
+toc: false
+updated: 2026-12-22
+campus_type:
+website: 
+funding:
+cdts:
+research:
 ---
 
 UNDER CONSTRUCTION

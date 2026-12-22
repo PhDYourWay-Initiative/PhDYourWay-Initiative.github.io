@@ -31,6 +31,23 @@ layout: single
     {% if page.updated %}Last updated {{ page.updated | date: "%B %Y" }}{% endif %} Please check the institutions main website and contact them directly for the most accurate information. 
   </p>
 
+  {%- comment -%}
+    Optional. Only for universities where departments take separate PhD
+    applications. Pages without a `departments` list skip this entirely.
+  {%- endcomment -%}
+  {%- if page.departments.size > 0 %}
+  <h2 id="where-to-apply">Departments</h2>
+
+  <ul class="pyw-depts">
+    {%- for d in page.departments %}
+      <li>
+        <a href="{{ d.website }}">{{ d.name }}</a>
+        {%- if d.short %} <span class="pyw-dept">{{ d.short }}</span>{% endif %}
+      </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
   {%- if page.research.size > 0 %}
   <h2 id="research-groups">Research groups</h2>
 
@@ -47,7 +64,7 @@ layout: single
           <h3 class="pyw-area__name">{{ area.short | default: area.label }}</h3>
           <p class="pyw-area__label">{{ area.label }}</p>
           <ul class="pyw-area__groups">
-            {%- for r in groups %}<li>{{ r.name }}</li>{% endfor %}
+            {%- for r in groups %}<li>{{ r.name }}{% if r.department %} <span class="pyw-dept">{{ r.department }}</span>{% endif %}</li>{% endfor %}
           </ul>
         </section>
       {%- endif -%}

@@ -27,5 +27,3 @@ research:
 
 updated: 06/09/2026
 ---
-
-UNDER CONSTRUCTION

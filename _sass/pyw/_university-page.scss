@@ -25,7 +25,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: upperc  ase;
   color: $primary-color;
 }
 
@@ -39,6 +39,43 @@
     border-bottom: 2px solid $secondary-color;
     text-decoration: none;
   }
+}
+
+/* Departments (only on pages with a `departments` list) */
+
+.page__content .pyw-depts {
+  margin: 0 0 2em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.6em 0;
+    border-top: 1px solid $dark-cream;
+    font-size: 0.95rem;
+  }
+
+  li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  a:hover {
+    font-weight: inherit;
+    color: $secondary-color;
+  }
+}
+
+.page__content .pyw-dept {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  padding: 0 0.5em;
+  border: 1px solid $muted-text-color;
+  border-radius: $border-radius;
+  font-family: $sans-serif;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  color: $muted-text-color;
+  white-space: nowrap;
 }
 
 /* Research groups */
