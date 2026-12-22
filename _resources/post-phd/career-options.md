@@ -54,7 +54,7 @@ Thinking back over your PhD, which elements did you enjoy the most?
 - **Communication:** Did you enjoy teaching, tutoring, giving talks, or outreach? Do you like explaining ideas so that they click for other people?
 - **Support:** Did you enjoy organising things, like running a seminar series or a conference? Do you get more satisfaction from planning the project rather than delivering it, or enjoy helping other people's work succeed?
  
-Many of the jobs inside of university will have one of these three areas as a priority, though very few won't have at least some element of all three. Knowing that you'd rather prioritise teaching over research, or vice versa can help you narrow down your choice of possible jobs. 
+Many of the jobs inside of university will have one of these three areas as a priority, though very few won't have at least some element of all three. Knowing that you'd rather prioritise teaching over research, or vice versa can help you narrow down your choice of possible jobs.  See our explanation of [academic pathways here](\resources\post-phd\academic-pathways).
  
 ### 2. Inside or outside a university?
  

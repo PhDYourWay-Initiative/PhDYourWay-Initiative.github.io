@@ -3,7 +3,7 @@ layout: single
 classes: wide
 sidebar:
     nav : "resources"
-title: "PhD Experiences"
+title: "Teaching as a PhD"
 nav_order: 20
 
 published: false

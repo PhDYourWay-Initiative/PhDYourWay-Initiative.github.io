@@ -3,8 +3,8 @@ layout: single
 classes: wide
 sidebar:
   nav: "resources"
-title: "PhD Glossary"
-nav_order: 30
+title: "Academic Glossary"
+nav_order: 20
 related: false
 hide_meta: true
 updated: 2026-12-15
@@ -12,9 +12,9 @@ toc: false
 published: true
 ---
 
-<em>Welcome to the PhD Glossary! This page provides definitions and explanations for common terms and concepts you may encounter during your PhD journey. Use the alphabetical navigation below to jump to the desired letter.</em>
+<em>Welcome to the Academic Glossary! This page provides definitions and explanations for common terms and concepts you may encounter during your PhD journey. Use the alphabetical navigation below to jump to the desired letter.</em>
 
-{% assign glossary_terms = site.data.phd_glossary | sort: 'term' %}
+{% assign glossary_terms = site.data.academic_glossary | sort: 'term' %}
 {% assign used_letters = "" | split: "" %}
 
 {% for item in glossary_terms %}

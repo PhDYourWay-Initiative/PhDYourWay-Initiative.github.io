@@ -3,8 +3,8 @@ layout: single
 classes: wide
 sidebar:
     nav : "resources"
-title: "What is a PhD"
-nav_order: 1
+title: "Writing up and the viva"
+nav_order: 20
 
 published: false
 ---

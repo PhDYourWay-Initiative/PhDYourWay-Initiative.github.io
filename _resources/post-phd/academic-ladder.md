@@ -3,7 +3,7 @@ layout: single
 classes: wide
 sidebar:
     nav : "resources"
-title: "The Academic Ladder"
+title: "The academic ladder"
 nav_order: 1
 related: false
 hide_meta: true

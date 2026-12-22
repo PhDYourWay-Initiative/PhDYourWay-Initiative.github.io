@@ -3,7 +3,7 @@ layout: single
 classes: wide
 sidebar:
     nav : "resources"
-title: "Academic Pathways"
+title: "Academic pathways"
 nav_order: 1
 related: false
 hide_meta: true
