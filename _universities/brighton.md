@@ -5,19 +5,18 @@ city: "Brighton"
 lat: 50.8663
 lng: -0.1256
 toc: false
-# logo: "/assets/img/PyWteaser.png"
+updated: 2026-12-22
+campus_type: [city]
 website: "https://www.brighton.ac.uk/research/postgraduate-research-degrees/programme-areas/mathematics-and-statistics.aspx"
-campus_type: [campus, city]
 funding:
-  - self-funded
+  - research-council
   - institutional
-  - research council
+  - self-funded
 research:
+  - category: pure
+    name: "Discrete Mathematics"
   - category: applied
     name: "Computational Methods"
-  - category: pure
-    name: "Discrete mathematics"
   - category: prob-stat-or
-    name: "Statistics and operational research"
-updated: 2026-12-22
+    name: "Statistics and Operational Research"
 ---

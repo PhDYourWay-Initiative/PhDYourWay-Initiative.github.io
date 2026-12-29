@@ -1,0 +1,93 @@
+# _data/cdts.yml
+# ---------------------------------------------------------------------------
+# Training centres (CDTs, DTPs and similar).
+#
+#   id        What you type in a university's `cdts:` list.
+#   label     The name shown on the site.
+#   website   Optional. The centre's own homepage. Leave it off for no link.
+#   partners  Optional. Only for centres shared between universities.
+#
+# A centre that isn't in this file can still be written out in full on a
+# university page. It shows as plain text, without a link.
+# ---------------------------------------------------------------------------
+
+- id: agq
+  label: "Algebra, Geometry and Quantum Fields (AGQ)"
+  website: "https://www.agq-cdt.org/"
+  partners: "Edinburgh, Glasgow and Heriot-Watt"
+
+- id: ccmi
+  label: "Collaborative Computational Modelling at the Interface (CCMI)"
+  website: "https://ccmi-cdt.org/"
+  partners: "Imperial and UCL"
+
+- id: decision-making
+  label: "Decision Making for Complex Systems"
+  website: "https://www.ai-decisions-cdt.ac.uk/"
+  partners: "Cambridge and Manchester"
+
+- id: fluid-dynamics
+  label: "Future Fluid Dynamics"
+  website: "https://fluid-dynamics.leeds.ac.uk/"
+
+- id: gw4-plus
+  label: "GW4+ Doctoral Landscape Training Partnership (environmental science)"
+  website: "https://gw4plusdltp.ac.uk/"
+  partners: "Bath, Bristol, Cardiff and Exeter"
+
+- id: hetsys
+  label: "Modelling of Heterogeneous Systems (HetSys)"
+  website: "https://warwick.ac.uk/fac/sci/hetsys/"
+
+- id: lsgnt
+  label: "London School of Geometry and Number Theory (LSGNT)"
+  website: "https://lsgnt-cdt.ac.uk/"
+  partners: "Imperial, King's and UCL"
+
+- id: mfc
+  label: "Mathematics for our Future Climate (MFC)"
+  website: "https://www.mfccdt.ac.uk/"
+  partners: "Imperial, Reading and Southampton"
+
+- id: mgs
+  label: "Midlands Graduate School (ESRC DTP)"
+  website: "https://warwick.ac.uk/fac/cross_fac/mgsdtp"
+
+- id: qist
+  label: "Quantum Information Science and Technologies (QIST)"
+  website: "https://www.qist-cdt.info/"
+  partners: "Bristol and Sussex"
+
+- id: samba
+  label: "Statistical Applied Mathematics at Bath (SAMBa)"
+  website: "https://samba.ac.uk/"
+
+- id: statml
+  label: "Statistics and Machine Learning (StatML)"
+  website: "https://statml.io/"
+  partners: "Imperial and Oxford"
+
+- id: stor-i
+  label: "Statistics and Operational Research with Industry (STOR-i)"
+  website: "https://www.lancaster.ac.uk/stor-i/"
+
+- id: sustai
+  label: "AI for Sustainability (SustAI)"
+  website: "https://sustai.info/"
+
+- id: unrisk
+  label: "Understanding Uncertainty to Reduce Climate Risks (UNRISK)"
+  website: "https://unrisk-cdt.ac.uk/"
+  partners: "Exeter, Leeds and UCL"
+
+- id: lse-dtp
+  label: "LSE ESRC Doctoral Training Partnership"
+  website: "https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding/ESRC-Studentships"
+
+- id: warwick-maths
+  label: "Warwick Mathematics CDT"
+  website: "https://warwick.ac.uk/fac/sci/maths/studywithus/postgraduateresearch/cdt-course/"
+
+- id: warwick-stats
+  label: "Warwick Statistics CDT"
+  website: "https://warwick.ac.uk/fac/sci/statistics/centre-for-doctoral-training/"

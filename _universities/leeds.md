@@ -4,8 +4,13 @@ short: "Leeds"
 city: "Leeds"
 lat: 53.8067
 lng: -1.5550
-website: "https://eps.leeds.ac.uk/maths-research-degrees"
+toc: false
+updated: 2026-12-22
 campus_type: [campus]
+website: "https://eps.leeds.ac.uk/maths-research-degrees"
+cdts:
+  - fluid-dynamics
+  - unrisk
 funding:
   - research-council
   - cdt
@@ -13,30 +18,34 @@ funding:
   - international
   - self-funded
   - project
-cdts:
-  - "Future Fluid Dynamics"
-  - "Understanding Uncertainty to Reduce Climate Risks (UNRISK), with UCL and Exeter"
+deadlines:
+  - name: "Future Fluid Dynamics CDT"
+    date: 2027-01-07
+    start: "September 2027"
+  - name: "Understanding Uncertainty to Reduce Climate Risks CDT (UNRISK)"
+    date: 2027-01-13
+    start: "October 2027"
 research:
-    - category: pure
-      name: "Algebra, geometry and integrable systems"
-    - category: pure
-      name: "Analysis"
-    - category: pure
-      name: "Logic"
-    - category: applied
-      name: "Applied nonlinear dynamics"
-    - category: applied
-      name: "Mathematical biology and medicine"
-    - category: applied
-      name: "Complex materials and industrial Mathematics"
-    - category: applied
-      name: "Astrophysical and geophysical fluid dynamics"
-    - category: prob-stat-or
-      name: "Probability and financial mathematics"
-    - category: prob-stat-or
-      name: "Modern applied statistics"
-    - category: prob-stat-or
-      name: "Statistical methodology and probability"
-    - category: education
-      name: "Practice-based research in mathematics education"
+  - category: pure
+    name: "Algebra, Geometry and Integrable Systems"
+  - category: pure
+    name: "Analysis"
+  - category: pure
+    name: "Logic"
+  - category: applied
+    name: "Applied Nonlinear Dynamics"
+  - category: applied
+    name: "Mathematical Biology and Medicine"
+  - category: applied
+    name: "Complex Materials and Industrial Mathematics"
+  - category: applied
+    name: "Astrophysical and Geophysical Fluid Dynamics"
+  - category: prob-stat-or
+    name: "Probability and Financial Mathematics"
+  - category: prob-stat-or
+    name: "Modern Applied Statistics"
+  - category: prob-stat-or
+    name: "Statistical Methodology and Probability"
+  - category: education
+    name: "Practice-Based Research in Mathematics Education"
 ---

@@ -1,0 +1,96 @@
+/* Deadline calendar (_includes/uni-deadlines.html) */
+
+.page__content .pyw-deadlines {
+  font-family: $sans-serif;
+
+  [hidden] { display: none; }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  p { margin: 0; }
+
+  a {
+    color: $primary-color;
+    text-decoration-color: $secondary-color;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+
+    &:hover { font-weight: inherit; }
+
+    &:focus-visible {
+      outline: 3px solid $secondary-color;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.pyw-month { margin-top: 2.8em; }
+
+/* Everything in the month has passed */
+.pyw-month.is-past h2 { opacity: 0.55; }
+
+/* A day: the date on the left, its deadlines on the right */
+
+.page__content .pyw-day {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  gap: 1em;
+  padding: 0.95em 0;
+  border-bottom: 1px solid mix($primary-color, $cream, 16%);
+
+  &:first-child { padding-top: 0.2em; }
+  
+  /* The deadline has passed */
+  &.is-past {
+    filter: grayscale(1);
+    opacity: 0.55;
+  }
+}
+
+.page__content .pyw-day__date {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: $muted-text-color;
+
+  b {
+    display: block;
+    font-family: $serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: $primary-color;
+  }
+}
+
+/* A deadline: university, what it's for, when the PhD starts */
+
+.page__content .pyw-deadline {
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  & + .pyw-deadline { margin-top: 0.85em; }
+
+  @include breakpoint($medium) {
+    display: grid;
+    grid-template-columns: 11em minmax(0, 1fr) 11em;
+    gap: 1.2em;
+
+    & + .pyw-deadline { margin-top: 0.6em; }
+  }
+}
+
+.page__content .pyw-deadline__unis { font-weight: 600; }
+
+.page__content .pyw-deadline__start {
+  font-size: 0.8em;
+  line-height: 1.8;
+  color: $muted-text-color;
+
+  @include breakpoint($medium) { text-align: end; }
+}

@@ -1,0 +1,110 @@
+{%- comment -%}
+  The deadline calendar: every date listed under `deadlines:` in the
+  _universities files, in order, grouped by month and day.
+
+  If universities share a deadline (same name, date and start), it's listed
+  once with all of their names. Styles are in _sass/pyw/_deadlines.scss
+{%- endcomment -%}
+
+{%- comment -%} 1. One line of text for each deadline, sorted by date {%- endcomment -%}
+{%- capture lines -%}
+  {%- for u in site.universities -%}
+    {%- for d in u.deadlines -%}
+      {{ d.date | date: "%Y-%m-%d" }}^{{ d.name }}^{{ d.start }}^{{ u.short }}^{{ u.url }}~~
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign lines = lines | split: "~~" | sort -%}
+
+{%- comment -%} 2. Put shared deadlines together: date^universities^name^start {%- endcomment -%}
+{%- capture deadlines -%}
+  {%- assign last = "" -%}
+  {%- for line in lines -%}
+    {%- assign l = line | split: "^" -%}
+    {%- capture key -%}{{ l[0] }}^{{ l[1] }}^{{ l[2] }}{%- endcapture -%}
+    {%- if key == last -%};{%- else -%}
+      {%- unless forloop.first -%}^{{ name }}^{{ start }}~~{%- endunless -%}
+      {{ l[0] }}^
+    {%- endif -%}
+    {{ l[3] }}>{{ l[4] }}
+    {%- assign last = key -%}
+    {%- assign name = l[1] -%}
+    {%- assign start = l[2] -%}
+    {%- if forloop.last -%}^{{ name }}^{{ start }}~~{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign deadlines = deadlines | split: "~~" | sort -%}
+
+{%- comment -%} 3. The page {%- endcomment -%}
+{%- assign month = "" -%}
+{%- assign day = "" -%}
+
+<div class="pyw-deadlines">
+  {%- for line in deadlines -%}
+    {%- assign l = line | split: "^" -%}
+    {%- assign this_month = l[0] | slice: 0, 7 -%}
+
+    {%- if l[0] != day and day != "" %}
+        </ul>
+      </li>
+    {%- endif -%}
+
+    {%- if this_month != month -%}
+      {%- if month != "" %}
+    </ol>
+  </section>
+      {%- endif %}
+
+  <section class="pyw-month">
+    <h2 id="month-{{ this_month }}">{{ l[0] | date: "%B %Y" }}</h2>
+    <ol>
+      {%- assign month = this_month -%}
+    {%- endif -%}
+
+    {%- if l[0] != day %}
+      <li class="pyw-day" data-date="{{ l[0] }}">
+        <p class="pyw-day__date"><b>{{ l[0] | date: "%-d" }}</b> {{ l[0] | date: "%a" }}</p>
+        <ul>
+      {%- assign day = l[0] -%}
+    {%- endif -%}
+
+    {%- assign who = l[1] | split: ";" %}
+          <li class="pyw-deadline">
+            <p class="pyw-deadline__unis">
+              {%- for w in who -%}
+                {%- assign u = w | split: ">" -%}
+                <a href="{{ u[1] | relative_url }}">{{ u[0] }}</a>{% unless forloop.last %}, {% endunless %}
+              {%- endfor -%}
+            </p>
+            <p>{{ l[2] }}</p>
+            <p class="pyw-deadline__start">{% if l[3] and l[3] != "" %}Starts {{ l[3] }}{% endif %}</p>
+          </li>
+  {%- endfor %}
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+   <script>
+  /* Grey out deadlines once they've passed, going by the visitor's own date */
+  (function () {
+    function two(n) { return ("0" + n).slice(-2); }
+    var now = new Date();
+    var today = now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
+
+    document.querySelectorAll(".pyw-day").forEach(function (day) {
+      if (day.dataset.date >= today) return;
+      day.classList.add("is-past");
+      /* For screen readers, which can't see the grey */
+      var note = document.createElement("span");
+      note.className = "sr-only";
+      note.textContent = " (passed)";
+      day.querySelector(".pyw-day__date").appendChild(note);
+    });
+    
+    document.querySelectorAll(".pyw-month").forEach(function (month) {
+      if (!month.querySelector(".pyw-day:not(.is-past)")) month.classList.add("is-past");
+    });
+  })();
+  </script>
+</div>

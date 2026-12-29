@@ -8,32 +8,34 @@ toc: false
 updated: 2026-12-22
 campus_type: [city]
 website: "https://maths.ed.ac.uk/studying-here/pgr/phd-application"
-funding:
-    - named-schemes
-    - self-funded
-    - research-council
-    - cdt
-    - institutional
-    - international
 cdts:
-    - "Algebra, geometry and quantum fields (AGQ), with Glasgow and Heriot-Watt"
+  - agq
+funding:
+  - research-council
+  - cdt
+  - institutional
+  - named-scheme
+  - international
+  - self-funded
 research:
-    - category: pure
-      name: "Algebra, geometry and topology"
-    - category: pure
-      name: "Analysis"
-    - category: applied
-      name: "Applied and computational mathematics"
-    - category: education
-      name: "Mathematics education"
-    - category: pure
-      name: "Mathematical physics"
-    - category: prob-stat-or
-      name: "Optimization and operational research"
-    - category: prob-stat-or
-      name: "Probability & stochastics"
-    - category: prob-stat-or
-      name: "Statistics"
+  - category: pure
+    name: "Algebra, Geometry and Topology"
+  - category: pure
+    name: "Analysis"
+  - category: pure
+    name: "Mathematical Physics"
+  - category: applied
+    name: "Applied and Computational Mathematics"
+  - category: prob-stat-or
+    name: "Optimization and Operational Research"
+  - category: prob-stat-or
+    name: "Probability & Stochastics"
+  - category: prob-stat-or
+    name: "Statistics"
+  - category: education
+    name: "Mathematics Education"
 ---
 
-UNDER CONSTRUCTION
+## Joint graduate school
+
+Edinburgh and Heriot-Watt University run their maths PhDs together through the [Maxwell Institute Graduate School](https://www.maxwell.ac.uk/graduate-school/). You apply to whichever university your supervisor is based at.

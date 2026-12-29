@@ -29,6 +29,7 @@
   var FUNDING = {{ site.data.funding_types | jsonify }} || [];
   var AREAS   = {{ site.data.research_areas | jsonify }} || [];
   var CAMPUS  = {{ site.data.campus_types  | jsonify }} || [];
+  var CDTS    = {{ site.data.cdts | jsonify }} || [];
 
   var DATA = [
     {%- for u in unis %}
@@ -103,9 +104,16 @@
       }).join('') + '</ul>';
   }
 
-  function list(items) {
-    if (!items.length) return NONE;
-    return '<ul class="pyw-compare__names"><li>' + items.map(esc).join('</li><li>') + '</li></ul>';
+  /* Training centres: ids become names, linked when there's a website */
+  function list(ids) {
+    if (!ids.length) return NONE;
+    return '<ul class="pyw-compare__names">' + ids.map(function (id) {
+        var c = null;
+        for (var i = 0; i < CDTS.length; i++) if (CDTS[i].id === id) c = CDTS[i];
+        return '<li>' + (c && c.website
+        ? '<a href="' + esc(c.website) + '">' + esc(c.label) + '</a>'
+        : esc(c ? c.label : id)) + '</li>';
+      }).join('') + '</ul>';
   }
 
   /* Unique research categories, in vocabulary order rather than file order,

@@ -4,22 +4,26 @@ short: "Strathclyde"
 city: "Glasgow"
 lat: 55.8618
 lng: -4.2429
+toc: false
+updated: 2026-12-28
+campus_type: [campus]
 website: "https://www.strath.ac.uk/courses/research/mathematicsstatistics/"
-campus_type: [city]
-funding: 
-    - cdt
-    - project
+departments:
+  - name: "Department of Mathematics and Statistics"
+    website: "https://www.strath.ac.uk/science/mathematicsstatistics/"
+funding:
+  - research-council
+  - institutional
+  - self-funded
+  - project
 research:
+  - category: pure
+    name: "Mathematical and Stochastic Analysis"
   - category: applied
     name: "Applied and Computational Mathematics"
-  - category: prob-stat-or
-    name: "Data Science and Statistics"
-  - category: prob-stat-or
-    name: "Mathematical and Stochastic Analysis "
+    topics: "Continuum mechanics and industrial mathematics, numerical analysis"
   - category: applied
     name: "Mathematics of Life Sciences"
-
-updated: 06/09/2026
+  - category: prob-stat-or
+    name: "Data Science and Statistics"
 ---
-
-UNDER CONSTRUCTION

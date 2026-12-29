@@ -5,8 +5,9 @@ city: "Cambridge"
 lat: 52.2043
 lng: 0.1149
 toc: false
+updated: 2026-12-22
+campus_type: [city, collegiate]
 website: "https://www.maths.cam.ac.uk/postgrad/research-degrees"
-campus_type: [collegiate, city]
 departments:
   - short: DPMMS
     name: "Pure Mathematics and Mathematical Statistics"
@@ -14,15 +15,15 @@ departments:
   - short: DAMTP
     name: "Applied Mathematics and Theoretical Physics"
     website: "https://www.damtp.cam.ac.uk/"
+cdts:
+  - "Computational Methods for Materials Science"
+  - decision-making
 funding:
   - research-council
   - cdt
   - institutional
   - named-scheme
   - international
-cdts:
-  - "Computational Methods for Materials Science"
-  - "Decision Making for Complex Systems (with Manchester)"
 research:
   - category: pure
     name: "Algebra"
@@ -81,6 +82,4 @@ research:
   - category: prob-stat-or
     name: "Statistics"
     department: DPMMS
-
-updated: 2026-12-22
 ---

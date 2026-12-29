@@ -1,0 +1,54 @@
+{%- comment -%}
+  The blue bar at the bottom of each university page.
+
+  If we list other universities in the same city, it shows those. If not, it
+  shows the five nearest. Pages under construction are left out.
+{%- endcomment -%}
+
+{%- assign same_city = site.universities | where: "city", page.city | sort: "short" -%}
+
+{%- capture nearby -%}
+  {%- for u in same_city -%}
+    {%- if u.url != page.url and u.research.size > 0 -%}
+      <li><a href="{{ u.url | relative_url }}">{{ u.short }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign heading = "Also in" -%}
+
+{%- if nearby == "" -%}
+  {%- assign heading = "Nearest to" -%}
+
+  {%- comment -%}
+    Liquid can't sort by a sum, so this makes a list of "distance|url|name" and
+    sorts that instead. A degree of longitude gets shorter as you go north, and
+    `squash` allows for it. Adding 10000000 keeps every number the same length,
+    so they sort properly as text.
+  {%- endcomment -%}
+  {%- assign squash = page.lat | times: -0.01394 | plus: 1.3406 -%}
+  {%- capture distances -%}
+    {%- for u in site.universities -%}
+      {%- if u.url != page.url and u.research.size > 0 -%}
+        {%- assign across = u.lng | minus: page.lng | times: squash -%}
+        {%- assign across = across | times: across -%}
+        {%- assign up = u.lat | minus: page.lat -%}
+        {%- assign up = up | times: up -%}
+        {{ across | plus: up | times: 100000 | round | plus: 10000000 }}|{{ u.url }}|{{ u.short }};
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign nearest = distances | split: ";" | sort -%}
+
+  {%- capture nearby -%}
+    {%- for item in nearest limit: 5 -%}
+      {%- assign u = item | split: "|" -%}
+      <li><a href="{{ u[1] | relative_url }}">{{ u[2] }}</a></li>
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
+<aside class="pyw-uninear" aria-labelledby="nearby">
+  <h2 id="nearby">{{ heading }} {{ page.city }}</h2>
+  <ul>{{ nearby }}</ul>
+  <p><a href="{{ '/resources/phd/maths/applying-maths/uni-comparison/' | relative_url }}">Compare two universities</a></p>
+</aside>

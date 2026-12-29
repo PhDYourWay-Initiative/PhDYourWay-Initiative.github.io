@@ -1,127 +1,199 @@
 ---
-layout: single
+layout: default
 ---
+{%- comment -%}
+  UNIVERSITY PAGE
 
-{% if page.city %}
+  Everything here comes from the top of the university's file in _universities,
+  plus the lists in _data. There are three parts:
 
-  <div class="pyw-uni-meta">
-    {%- if page.logo %}
-      <img class="pyw-uni-meta__logo" src="{{ page.logo | relative_url }}" alt="">
-    {%- endif %}
+    1. The navy top, with the winding line from the logo
+    2. Research groups, funding and training centres
+    3. The blue bar, which is _includes/uni-nearby.html
 
-    <p class="pyw-uni-meta__where">
-      <i class="fas fa-location-dot pyw-uni-meta__pin" aria-hidden="true"></i>
-      {{ page.city }}
-      {%- if page.campus_type %}
-        {%- for id in page.campus_type -%}
-          {%- assign t = site.data.campus_types | where: "id", id | first -%}
-          <span class="pyw-uni-meta__sep">&middot;</span>{{ t.label | default: id }}
-        {%- endfor -%}
-      {%- endif %}
+  Anything written underneath the top section of a university's file (such as
+  an "Under construction" note) appears above the research groups.
+
+  Styles are in _sass/pyw/_university-page.scss
+{%- endcomment -%}
+
+<main id="main" class="pyw-unipage">
+
+  {% comment %} 1. Navy top {% endcomment %}
+  <header class="pyw-unitop">
+    {% include uni-list.html %}
+
+    <h1 class="pyw-unitop__title">{{ page.title | smartify }}</h1>
+
+    {%- comment -%} The winding line: three straight pieces and two bends {%- endcomment %}
+    <span class="pyw-unitop__line pyw-unitop__line--start"></span>
+    <span class="pyw-unitop__bend pyw-unitop__bend--right"></span>
+    <span class="pyw-unitop__line pyw-unitop__line--middle"></span>
+    <span class="pyw-unitop__bend pyw-unitop__bend--left"></span>
+    <span class="pyw-unitop__line pyw-unitop__line--end"></span>
+
+    <p class="pyw-unitop__intro">
+      {%- if page.city -%}
+        A{% if page.campus_type contains "collegiate" %} collegiate{% endif -%}
+        {%- if page.campus_type contains "campus" %} campus{% elsif page.campus_type contains "city" %} city{% endif %} university in {{ page.city -}}
+        {%- if page.campus_type contains "hybrid" %}, with the option to study remotely{% endif -%}.
+      {%- endif -%}
+
+      {%- if page.departments.size > 0 %} PhDs are within {% for d in page.departments -%}
+          {%- unless forloop.first -%}{% if forloop.last %} and {% else %}, {% endif %}{%- endunless -%}
+          {%- if d.name contains "Department" or d.name contains "School" or d.name contains "Institute" or d.name contains "Faculty" or d.name contains "Centre" %}the {% endif -%}
+          <a href="{{ d.website }}">{{ d.name }}</a>
+          {%- if d.short %}&nbsp;<span class="pyw-dept">{{ d.short }}</span>{% endif -%}
+        {%- endfor -%}.
+      {%- endif -%}
     </p>
 
-    {%- if page.website %}
-      <p class="pyw-uni-meta__link">
-        <a href="{{ page.website }}">{{ page.short }} website - <br>maths admissions </a>
-      </p>
+    <nav class="pyw-unitop__links" aria-label="On this page">
+      <ul>
+        {%- if page.research.size > 0 %}
+        <li><a href="#research-groups">{{ page.research.size }} research group{% if page.research.size > 1 %}s{% endif %}</a></li>
+        {%- endif -%}
+        {%- if page.funding.size > 0 %}
+        <li><a href="#funding">{{ page.funding.size }} funding source{% if page.funding.size > 1 %}s{% endif %}</a></li>
+        {%- endif -%}
+        {%- if page.cdts.size > 0 %}
+        <li><a href="#training-centres">{{ page.cdts.size }} training centre{% if page.cdts.size > 1 %}s{% endif %}</a></li>
+        {%- endif %}
+      </ul>
+    </nav>
+
+    {%- if page.lat and page.lng %}
+      {%- comment -%}
+        Turns lat and lng into a spot on the map, matching _includes/uni-map.html.
+        Liquid can't do tan or log, so the height uses a close approximation that
+        works anywhere in the UK.
+      {%- endcomment -%}
+      {%- assign pin_x = page.lng | times: 53.011 | plus: 469.753 | round: 1 -%}
+      {%- assign t = page.lat | minus: 54 -%}
+      {%- assign pin_y = t | times: -0.02498 | plus: -1.0902 | times: t | plus: -90.154 | times: t | plus: 554.87 | round: 1 %}
+    <a class="pyw-unitop__map" href="{{ '/resources/phd/maths/applying-maths/map/' | relative_url }}">
+      <svg viewBox="-95 25 670 890" aria-hidden="true" focusable="false">
+        {% include uk-outline.html %}
+        <circle class="pyw-unitop__pin" cx="{{ pin_x }}" cy="{{ pin_y }}" r="30"/>
+      </svg>
+      <span>See it on the map</span>
+    </a>
     {%- endif %}
-  </div>
 
-  <p class="pyw-source">
-    {% if page.updated %}Last updated {{ page.updated | date: "%B %Y" }}{% endif %} Please check the institutions main website and contact them directly for the most accurate information. 
-  </p>
+    {%- if page.website %}
+    <a class="pyw-unitop__apply" href="{{ page.website }}">Apply Here</a>
+    <p class="pyw-unitop__caption">Opens the university&rsquo;s website for maths admissions</p>
+    {%- endif %}
 
-  {%- comment -%}
-    Optional. Only for universities where departments take separate PhD
-    applications. Pages without a `departments` list skip this entirely.
-  {%- endcomment -%}
-  {%- if page.departments.size > 0 %}
-  <h2 id="where-to-apply">Departments</h2>
+    <p class="pyw-unitop__updated">
+      {%- if page.updated %}Last updated {{ page.updated | date: "%B %Y" }}. {% endif -%}
+      Please check the institution&rsquo;s main website and contact them directly for the most accurate information.
+    </p>
+  </header>
 
-  <ul class="pyw-depts">
-    {%- for d in page.departments %}
-      <li>
-        <a href="{{ d.website }}">{{ d.name }}</a>
-        {%- if d.short %} <span class="pyw-dept">{{ d.short }}</span>{% endif %}
-      </li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
+  {% comment %} 2. Research groups, funding and training centres {% endcomment %}
+  <div class="page__content pyw-unipage__body">
 
-  {%- if page.research.size > 0 %}
-  <h2 id="research-groups">Research groups</h2>
+    {%- assign note = content | strip -%}
+    {%- if note != "" %}
+    <div class="pyw-unipage__note">
+      {{ note }}
+    </div>
+    {%- endif %}
 
-  <div class="pyw-areas">
-    {%- comment -%}
-      Looping the vocabulary rather than the university's own list puts the
-      areas in the same order on every page, and skips any the department
-      has nothing in.
-    {%- endcomment -%}
-    {%- for area in site.data.research_areas -%}
-      {%- assign groups = page.research | where: "category", area.id -%}
-      {%- if groups.size > 0 %}
+    {%- if page.research.size > 0 %}
+    <section aria-labelledby="research-groups">
+      <h2 id="research-groups">Research groups</h2>
+
+      <div class="pyw-areas">
+        {%- comment -%}
+          Looping the vocabulary rather than the university's own list puts the
+          areas in the same order on every page, and skips any the department
+          has nothing in.
+        {%- endcomment -%}
+        {%- for area in site.data.research_areas -%}
+          {%- assign groups = page.research | where: "category", area.id -%}
+          {%- if groups.size > 0 %}
         <section class="pyw-area"{% if area.colour %} style="--pyw-bubble: {{ area.colour }}"{% endif %}>
           <h3 class="pyw-area__name">{{ area.short | default: area.label }}</h3>
           <p class="pyw-area__label">{{ area.label }}</p>
           <ul class="pyw-area__groups">
-            {%- for r in groups %}<li>{{ r.name }}{% if r.department %} <span class="pyw-dept">{{ r.department }}</span>{% endif %}</li>{% endfor %}
+            {%- for r in groups %}
+            <li>{{ r.name }}{% if r.department %} <span class="pyw-dept">{{ r.department }}</span>{% endif %}{% if r.topics %}<span class="pyw-area__topics">{{ r.topics }}</span>{% endif %}</li>
+            {%- endfor %}
           </ul>
         </section>
-      {%- endif -%}
-    {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
 
-    {%- comment -%}
-      Anything tagged with a category that isn't in the vocabulary would
-      otherwise vanish silently — which is how a typo survives.
-    {%- endcomment -%}
-    {%- assign known = site.data.research_areas | map: "id" -%}
-    {%- assign orphans = 0 -%}
-    {%- for r in page.research -%}
-      {%- unless known contains r.category -%}{%- assign orphans = orphans | plus: 1 -%}{%- endunless -%}
-    {%- endfor -%}
-    {%- if orphans > 0 %}
-      <section class="pyw-area pyw-area--unknown">
-        <h3 class="pyw-area__name">Not yet categorised</h3>
-        <ul class="pyw-area__groups">
-          {%- for r in page.research -%}
-            {%- unless known contains r.category %}<li>{{ r.name }} <code>{{ r.category }}</code></li>{% endunless -%}
+        {%- comment -%}
+          Anything tagged with a category that isn't in the vocabulary would
+          otherwise vanish silently, which is how a typo survives.
+        {%- endcomment -%}
+        {%- assign known = site.data.research_areas | map: "id" -%}
+        {%- assign orphans = 0 -%}
+        {%- for r in page.research -%}
+          {%- unless known contains r.category -%}{%- assign orphans = orphans | plus: 1 -%}{%- endunless -%}
+        {%- endfor -%}
+        {%- if orphans > 0 %}
+        <section class="pyw-area pyw-area--unknown">
+          <h3 class="pyw-area__name">Not yet categorised</h3>
+          <ul class="pyw-area__groups">
+            {%- for r in page.research -%}
+              {%- unless known contains r.category %}
+            <li>{{ r.name }} <code>{{ r.category }}</code></li>
+              {%- endunless -%}
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if page.funding.size > 0 or page.cdts.size > 0 %}
+    {%- comment -%} Side by side when a page has both. One on its own fills the row. {%- endcomment %}
+    <div class="pyw-unipage__split">
+      {%- if page.funding.size > 0 %}
+      <section aria-labelledby="funding">
+        <h2 id="funding">Available funding sources</h2>
+        <ul class="pyw-uni-funding">
+          {%- for id in page.funding -%}
+            {%- assign f = site.data.funding_types | where: "id", id | first %}
+          <li><i class="fas fa-circle-check" aria-hidden="true"></i> {{ f.label | default: id }}</li>
           {%- endfor %}
         </ul>
       </section>
+      {%- endif %}
+
+      {%- if page.cdts.size > 0 %}
+      <section aria-labelledby="training-centres">
+        <h2 id="training-centres">Training centres</h2>
+        <ul class="pyw-uni-cdts">
+          {%- for id in page.cdts -%}
+            {%- assign c = site.data.cdts | where: "id", id | first %}
+          <li>
+            {% if c.website %}<a href="{{ c.website }}">{{ c.label }}</a>{% else %}<strong>{{ c.label | default: id }}</strong>{% endif %}
+            {%- if c.partners -%}
+              {%- comment -%} "Imperial, King's and UCL" becomes "Shared with King's and UCL" on Imperial's page {%- endcomment -%}
+              {%- assign partners = c.partners | replace: " and ", ", " | split: ", " -%}
+              {%- assign others = "" | split: "" -%}
+              {%- for p in partners -%}
+                {%- unless p == page.short -%}{%- assign others = others | push: p -%}{%- endunless -%}
+              {%- endfor %}
+            <span>Shared with {{ others | array_to_sentence_string | replace: ", and ", " and " }}</span>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+    </div>
     {%- endif %}
+
   </div>
-{%- endif %}
 
-  {%- if page.funding.size > 0 %}
-    <h2 id="funding">Funding</h2>
-    {%- comment -%}
-      A full page has room to spell each route out, so the vocabulary's `note`
-      is shown rather than hidden in a tooltip. The compact surfaces — map,
-      cards, comparison — keep the bubbles. Same data, different density.
-    {%- endcomment -%}
-    <dl class="pyw-uni-funding">
-      {%- for id in page.funding -%}
-        {%- assign f = site.data.funding_types | where: "id", id | first -%}
-        <div>
-          <dt>{{ f.label | default: id }}</dt>
-          {%- if f.note %}<dd>{{ f.note }}</dd>{% endif %}
-        </div>
-      {%- endfor -%}
-    </dl>
-  {%- endif %}
+  {% comment %} 3. Blue bar {% endcomment %}
+  {% include uni-nearby.html %}
 
-  {%- if page.cdts.size > 0 %}
-    <h2 id="training-centres">Training centres</h2>
-    <ul class="pyw-uni-cdts">
-      {%- for c in page.cdts %}<li>{{ c }}</li>{% endfor %}
-    </ul>
-  {%- endif %}
-
-
-{% endif %}
-
-{{ content }}
-
-<p class="pyw-backlink">
-  <a href="{{ 'resources/phd/maths/applying-maths/all-universities/' | relative_url }}">Back to all universities</a>
-</p>
+</main>

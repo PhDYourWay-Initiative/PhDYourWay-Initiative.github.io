@@ -1,71 +1,637 @@
-/* Individual University pages*/
+/* Individual university pages (_layouts/university.html)
 
-/* Meta strip  */
+   1. Navy top, with the winding line from the logo
+   2. Research groups, funding and training centres
+   3. Blue bar
 
-.pyw-uni-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3em 1.4em;
-  margin: 0 0 1.6em;
-  padding-bottom: 0.6em;
-  border-bottom: 2px solid $primary-color;
+   Most rules start with the phone version, then change for wider screens
+   inside @include breakpoint(...). */
+
+$uni-small-print: mix($cream, $primary-color, 80%); /* pale text on navy */
+$uni-divider: mix($primary-color, $cream, 16%);
+
+/* These pages use the full width of the screen */
+
+.layout--university {
+  #main {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .page__footer { margin-top: 0; }
 }
 
-.pyw-uni-meta__logo {
-  flex: none;
-  order: 1;
-  height: 3rem;
-  object-fit: contain;
+/* Space at the sides. Lines everything up with the title. */
+
+@mixin uni-sides {
+  padding-inline: 24px;
+
+  @include breakpoint($medium-wide) { padding-inline: 72px; }
+  @include breakpoint(1200px) { padding-inline: 96px; }
+  @include breakpoint($x-large) { padding-inline: calc(50% - 544px); }
 }
 
-.page__content .pyw-uni-meta__where {
-  margin: 0;
-  font-family: $sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: upperc  ase;
-  color: $primary-color;
-}
+/* Links with an orange underline */
 
-.page__content .pyw-uni-meta__link {
-  margin: 0 0 0 auto;
-  font-size: 0.7rem;
-  font-style: italic;
-
+.pyw-unitop,
+.pyw-uninear,
+.page__content .pyw-uni-cdts {
   a {
-    color: $primary-color;
-    border-bottom: 2px solid $secondary-color;
-    text-decoration: none;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: $secondary-color;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration-thickness: 4px;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $secondary-color;
+      outline-offset: 3px;
+    }
   }
 }
 
-/* Departments (only on pages with a `departments` list) */
 
-.page__content .pyw-depts {
-  margin: 0 0 2em;
+/* ==========================================================================
+   1. Navy top
+   ========================================================================== */
+
+/* A grid that everything in the navy top is placed on.
+
+   Rows:  1 menu
+          2 title
+          3 description   (the line starts along the top of this row)
+          4 the middle of the line
+          5 quick links   (the line ends along the bottom of this row)
+          6 small print
+
+   The line is three straight pieces and two bends. They sit on the edges of
+   those rows, so the line grows to fit however much text a page has. */
+
+.pyw-unitop {
+  --line: 7px;       /* thickness of the line */
+  --button: 66px;    /* height of "How to apply" */
+
+  display: grid;
+  grid-template-columns: 24px 92px minmax(0, 1fr);
+  padding: 14px 0 34px;
+  background: $primary-color;
+  color: $cream;
+  font-family: $sans-serif;
+
+  @include breakpoint(480px) {
+    grid-template-columns: 24px minmax(0, 1fr) 17rem;
+  }
+
+  @include breakpoint($medium-wide) {
+    --line: 8px;
+    --button: 68px;
+    grid-template-columns: 10px 62px minmax(0, 1fr) 42px 24px 224px;
+    padding: 26px 0 44px;
+  }
+
+  @include breakpoint(1200px) {
+    grid-template-columns: 34px 62px minmax(0, 1fr) 42px 24px 224px;
+  }
+
+  @include breakpoint($x-large) {
+    grid-template-columns: calc(50% - 606px) 62px minmax(0, 1fr) 42px 24px calc(50% - 416px);
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid $quaternary-color;
+    outline-offset: 3px;
+  }
+}
+
+/* The line: straight pieces */
+
+.pyw-unitop__line {
+  height: 0;
+  border-top: var(--line) solid;
+
+  &--start {
+    grid-row: 3;
+    grid-column: 1 / 4;
+    margin-inline-end: 138px;
+  }
+
+  &--middle {
+    grid-row: 4;
+    grid-column: 2 / 4;
+    margin-inline: 56px 138px;
+  }
+
+  &--end {
+    grid-row: 5;
+    grid-column: 2 / 3;
+    align-self: end;
+    margin-inline: 56px 18px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  @include breakpoint($medium-wide) {
+    &--start { margin-inline-end: 120px; }
+    &--middle { margin-inline: 110px 120px; }
+
+    &--end {
+      grid-column: 2 / 5;
+      margin-inline: 110px 0;
+    }
+  }
+}
+
+/* The line: bends. Each one is the end of a long rounded box, with the rest of
+   the box hidden. */
+
+.pyw-unitop__bend {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none; /* so it never blocks a link underneath */
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--line) solid;
+  }
+
+  &--right {
+    grid-row: 3 / 5;
+    grid-column: 2 / 4;
+    justify-self: end;
+    width: 128px;
+    margin-inline-end: 18px;
+
+    &::before {
+      inset-inline-start: -20px;
+      border-radius: 0 110px 110px 0;
+    }
+
+    @include breakpoint($medium-wide) { margin-inline-end: 0; }
+  }
+
+  &--left {
+    grid-row: 4 / 6;
+    grid-column: 2 / 4;
+    justify-self: start;
+    width: 64px;
+
+    &::before {
+      inset-inline-end: -20px;
+      border-radius: 52px 0 0 52px;
+    }
+
+    @include breakpoint($medium-wide) {
+      width: 128px;
+
+      &::before { border-radius: 110px 0 0 110px; }
+    }
+  }
+}
+
+/* "All universities" menu */
+
+.pyw-unitop__list {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2 / 4;
+  margin-inline-end: 24px;
+
+  @include breakpoint($medium-wide) {
+    grid-column: 3;
+    margin-inline-end: 0;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+
+    @include breakpoint($medium-wide) { font-size: 0.9rem; }
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "";
+      width: 0.5em;
+      height: 0.5em;
+      margin-top: -0.3em;
+      border: solid $secondary-color;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  details[open] summary::after {
+    margin-top: 0.3em;
+    transform: rotate(-135deg);
+  }
+}
+
+.pyw-unitop__panel {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  inset-inline: 0;
+  padding: 1.2em 1.4em;
+  border-radius: $border-radius;
+  background: $cream;
+  color: $text-color;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  .pyw-unilist__items {
+    columns: 8.5em;
+    column-gap: 1.5em;
+
+    li {
+      margin: 0;
+      padding: 0.4em 0;
+      font-size: 0.85rem;
+    }
+  }
+
+  a,
+  a:hover { text-decoration: none; }
+
+  a:focus-visible { outline-color: $secondary-color; }
+
+  .pyw-unilist__empty a { color: $empty-uni-text; }
+
+  .pyw-unilist__current { margin-inline-start: -0.65em; }
+
+  .pyw-unilist__key {
+    margin: 0.9em 0 0;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: $empty-uni-text;
+  }
+}
+
+/* Title and description */
+
+.pyw-unitop__title {
+  grid-row: 2;
+  grid-column: 2 / 4;
+  margin: 0;
+  padding: 8px 24px 24px 0;
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 47px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+
+  @media (max-width: 374px) {
+    font-size: 2.3rem;
+    line-height: 40px;
+  }
+
+  @include breakpoint($medium-wide) {
+    grid-column: 3;
+    padding: 12px 0 30px;
+    font-size: 3rem;
+    line-height: 57px;
+  }
+
+  @include breakpoint(1200px) {
+    font-size: 3.9rem;
+    line-height: 74px;
+  }
+}
+
+.pyw-unitop__intro {
+  grid-row: 3;
+  grid-column: 2 / 4;
+  margin: 0;
+  padding: 26px 58px 19px 0;
+  font-size: 1.125rem;
+  line-height: 26px;
+
+  @include breakpoint($medium-wide) {
+    grid-column: 3;
+    padding: 37px 80px 29px 0;
+    font-size: 1.1rem;
+    line-height: 29px;
+  }
+
+  /* Not an inline-block here, so it stays on the same line as its name */
+  .pyw-dept {
+    display: inline;
+    margin: 0;
+    border-color: $uni-small-print;
+    color: $cream;
+  }
+}
+
+/* Quick links down the page */
+
+.pyw-unitop__links {
+  grid-row: 5;
+  grid-column: 2 / 4;
+  min-height: 190px; /* room for the map, even with only one or two links */
+  margin-inline-start: 32px;
+  padding: 17px 140px 58px 0;
+  font-size: 1.06rem;
+  font-weight: 600;
+
+  @include breakpoint($medium-wide) {
+    grid-column: 3;
+    min-height: 0;
+    margin-inline-start: 0;
+    padding: 30px 80px 38px 0;
+    font-size: 1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include breakpoint($medium-wide) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 32px;
+    }
+  }
+
+  li {
+    margin: 0;
+    line-height: 24px;
+
+    @include breakpoint($medium-wide) { line-height: 28px; }
+  }
+
+  /* A bit of height makes them easier to tap */
+  a {
+    display: block;
+    width: fit-content;
+    padding: 7px 0;
+
+    @include breakpoint($medium-wide) { padding: 0; }
+  }
+}
+
+/* Map */
+
+.pyw-unitop__map {
+  grid-row: 5;
+  grid-column: 3;
+  align-self: start;
+  justify-self: end;
+  width: 100px;
+  margin: 8px 24px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+
+  @include breakpoint($medium-wide) {
+    grid-row: 1 / 6;
+    grid-column: 4 / 7;
+    justify-self: start;
+    width: 180px;
+    margin: 4px 0 0 36px;
+  }
+
+  @include breakpoint(1200px) { width: 200px; }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible; /* pins on the east coast stick out a little */
+  }
+
+  /* The label is still read out on phones, there just isn't room to show it */
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    @include breakpoint($medium-wide) {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      margin-top: 10px;
+      clip-path: none;
+    }
+  }
+
+  .pyw-map__uk {
+    fill: $tertiary-color;
+    stroke: none;
+  }
+
+  .pyw-map__context {
+    fill: mix($quaternary-color, $primary-color, 14%);
+    stroke: none;
+  }
+}
+
+.pyw-unitop__pin {
+  r: 44px;
+  fill: $secondary-color;
+  stroke: $cream;
+  stroke-width: 20px;
+
+  @include breakpoint($medium-wide) {
+    r: 30px;
+    stroke-width: 13px;
+  }
+}
+
+/* How to apply. Sits on the end of the line and runs off the side of the page. */
+
+.pyw-unitop .pyw-unitop__apply {
+  grid-row: 5;
+  grid-column: 3;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  height: var(--button);
+  margin-bottom: calc((var(--line) - var(--button)) / 2);
+  padding-inline-start: 30px;
+  border-radius: 999px 0 0 999px;
+  background: $secondary-color;
+  color: $primary-color;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  @include breakpoint($medium-wide) {
+    grid-column: 6;
+    font-size: 1.33rem;
+  }
+
+  &:hover { background: mix(#fff, $secondary-color, 20%); }
+
+  &:focus-visible {
+    outline-color: $cream;
+    outline-offset: -8px;
+  }
+}
+
+/* Small print */
+
+.pyw-unitop__caption,
+.pyw-unitop__updated {
+  color: $uni-small-print;
+  line-height: 1.45;
+}
+
+.pyw-unitop__caption {
+  grid-row: 6;
+  grid-column: 3;
+  margin: 40px 14px 0 30px;
+  font-size: 0.875rem;
+
+  @include breakpoint($medium-wide) {
+    grid-column: 6;
+    max-width: 170px;
+    margin-inline-end: 24px;
+    font-size: 0.8rem;
+  }
+}
+
+.pyw-unitop__updated {
+  grid-row: 7;
+  grid-column: 2 / 4;
+  margin: 22px 24px 0 0;
+  font-size: 0.94rem;
+
+  @include breakpoint($medium-wide) {
+    grid-row: 6;
+    grid-column: 3;
+    max-width: 42em;
+    margin: 26px 0 0;
+    font-size: 0.85rem;
+  }
+}
+
+
+/* ==========================================================================
+   2. Research groups, funding and training centres
+   ========================================================================== */
+
+.pyw-unipage__body {
+  @include uni-sides;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding-block: 44px 52px;
+
+  @include breakpoint($medium-wide) {
+    gap: 56px;
+    padding-block: 60px 76px;
+  }
+
+  h2 { margin-top: 0; }
+}
+
+.page__content .pyw-unipage__note {
+  p { max-width: 48em; }
+
+  > :last-child { margin-bottom: 0; }
+}
+
+/* Research areas */
+
+.pyw-areas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2em;
+
+  @include breakpoint($medium) { gap: 1.5em; }
+
+  @include breakpoint($medium-wide) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pyw-area {
+  --pyw-bubble: #{$primary-color};
+
+  padding-inline-start: 1em;
+  border-inline-start: 3px solid var(--pyw-bubble);
+}
+
+.page__content .pyw-area__name {
+  margin: 0 0 0.15em;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-family: $sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--pyw-bubble) 80%, #000);
+}
+
+.page__content .pyw-area__label {
+  margin: 0 0 0.7em;
+  font-size: 0.6rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: $muted-text-color;
+}
+
+.page__content .pyw-area__groups {
+  margin: 0;
   padding: 0;
   list-style: none;
 
   li {
-    margin: 0;
-    padding: 0.6em 0;
-    border-top: 1px solid $dark-cream;
-    font-size: 0.95rem;
+    position: relative;
+    padding-inline-start: 1em;
+    margin-bottom: 0.2em;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
-  li:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-  a:hover {
-    font-weight: inherit;
-    color: $secondary-color;
+  li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.6em;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: var(--pyw-bubble);
   }
 }
 
-.page__content .pyw-dept {
+/* Optional list of topics under a research group's name */
+.page__content .pyw-area__topics {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: $muted-text-color;
+}
+
+.pyw-area--unknown {
+  --pyw-bubble: #{$secondary-color};
+  background: #fff3cd;
+  padding: 0.8em 1em;
+
+  code {
+    font-size: 0.8em;
+    color: #664d03;
+  }
+}
+
+/* Small tag for a department, such as DAMTP */
+.pyw-dept {
   display: inline-block;
   margin-inline-start: 0.35em;
   padding: 0 0.5em;
@@ -78,185 +644,142 @@
   white-space: nowrap;
 }
 
-/* Research groups */
+/* Funding and training centres */
 
-.page__content .pyw-card__groups--columns {
-  @include breakpoint($medium) {
-    columns: 2;
-    column-gap: 2.5em;
-  }
+.pyw-unipage__split {
+  display: grid;
+  gap: 44px 1.5em;
 
-  li {
-    break-inside: avoid;
-    -webkit-column-break-inside: avoid;
-  }
-}
+  @include breakpoint($medium-wide) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
-/* Funding */
+    /* When a page only has one of the two, it takes the whole row */
+    > :only-child {
+      grid-column: 1 / -1;
 
-.page__content .pyw-uni-funding {
-  margin: 0 0 2em;
-
-  > div {
-    display: grid;
-    grid-template-columns: 14em 1fr;
-    gap: 1em;
-    align-items: baseline;
-    padding: 0.6em 0;
-    border-top: 1px solid $dark-cream;
-  }
-
-  > div:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  dt {
-    margin: 0;
-    font-family: $sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: $primary-color;
-  }
-
-  dd {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: $muted-text-color;
-  }
-}
-
-/* Training centres*/
-
-.page__content .pyw-uni-cdts {
-  margin: 0 0 2em;
-  padding-inline-start: 1.2em;
-  font-size: 0.95rem;
-  line-height: 1.6;
-
-  li::marker { color: $secondary-color; }
-}
-
-/*Location */
-
-.page__content .pyw-source {
-  margin: 2.5em 0 2em;
-  font-style: italic;
-  padding-inline-start: 1em;
-  border-inline-start: 3px solid $quaternary-color;
-  font-size: 0.6rem;
-  line-height: 1.6;
-  color: $muted-text-color;
-}
-
-.page__content .pyw-backlink {
-  margin-top: 2.5em;
-  padding-top: 1.2em;
-  border-top: 1px solid $dark-cream;
-  font-family: $sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-/* Mobile  */
-
-@media (max-width: 47.9375em) {
-  .pyw-uni-meta {
-    gap: 0.9em;
-  }
-
-  .pyw-uni-meta__logo {
-    width: 44px;
-    height: 44px;
-  }
-
-  .page__content .pyw-uni-funding > div {
-    grid-template-columns: 1fr;
-    gap: 0.2em;
-  }
-}
-
-/*   Research areas */
-
-   .pyw-areas {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5em;
-    margin: 0 0 2.5em;
-  
-    @include breakpoint($medium-wide) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.5em;
+      }
     }
   }
-  
-  .pyw-area {
-    --pyw-bubble: #{$primary-color};
-  
-    padding-inline-start: 1em;
-    border-inline-start: 3px solid var(--pyw-bubble);
+}
+
+.page__content .pyw-uni-funding,
+.page__content .pyw-uni-cdts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.06rem;
+  line-height: 1.4;
+
+  @include breakpoint($medium-wide) { font-size: 0.95rem; }
+
+  li {
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid $uni-divider;
   }
-  
-  .page__content .pyw-area__name {
-    margin: 0 0 0.15em;
-    padding-bottom: 0;
-    border-bottom: 0;
-    font-family: $sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: color-mix(in srgb, var(--pyw-bubble) 80%, #000);
+}
+
+.page__content .pyw-uni-funding {
+  font-weight: 600;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
   }
-  
-  .page__content .pyw-area__label {
-    margin: 0 0 0.7em;
-    font-size: 0.6rem;
-    font-style: italic;
-    line-height: 1.4;
-    color: $muted-text-color;
+
+  i {
+    width: 1em;
+    color: mix(#000, $tertiary-color, 20%);
+    font-size: 24px;
   }
-  
-  .page__content .pyw-area__groups {
+}
+
+.page__content .pyw-uni-cdts {
+  a,
+  strong {
+    font-weight: 600;
+
+    &:hover { font-weight: 600; }
+  }
+
+  /* "Shared with ..." */
+  span {
+    display: block;
+    font-size: 0.88em;
+  }
+}
+
+
+/* ==========================================================================
+   3. Blue bar
+   ========================================================================== */
+
+.pyw-uninear {
+  @include uni-sides;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding-block: 34px 36px;
+  background: $quaternary-color;
+  color: $primary-color;
+  font-family: $sans-serif;
+  font-weight: 600;
+
+  @include breakpoint($medium-wide) { padding-block: 40px 44px; }
+
+  h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+
+    @include breakpoint($medium-wide) { font-size: 1.55rem; }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
-  
-    li {
-      position: relative;
-      padding-inline-start: 1em;
-      margin-bottom: 0.2em;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-  
-    li::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      top: 0.6em;
-      width: 0.4em;
-      height: 0.4em;
-      border-radius: 50%;
-      background: var(--pyw-bubble);
-    }
-  }
-  
-  .pyw-area--unknown {
-    --pyw-bubble: #{$secondary-color};
-    background: #fff3cd;
-    padding: 0.8em 1em;
-  
-    code {
-      font-size: 0.8em;
-      color: #664d03;
-    }
-  }
-  
-  @media (max-width: 47.9375em) {
-    .pyw-areas { gap: 1.2em; }
   }
 
-  .pyw-uni-meta__pin {
-    margin-inline-end: 0.45em;
-    color: $secondary-color;
+  li {
+    margin: 0;
+    font-size: 1rem;
+
+    @include breakpoint($medium-wide) { font-size: 0.9rem; }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 2px solid $primary-color;
+      border-radius: 24px;
+      text-decoration: none;
+
+      &:hover {
+        background: $primary-color;
+        color: $cream;
+      }
+    }
   }
+
+  /* "Compare two universities" */
+  p {
+    margin: 0;
+    padding: 9px 0;
+
+    @include breakpoint($medium-wide) {
+      margin-inline-start: auto;
+      font-size: 0.95rem;
+    }
+  }
+}

@@ -23,6 +23,7 @@
   var FUNDING = {{ site.data.funding_types | jsonify }};
   var AREAS   = {{ site.data.research_areas | jsonify }};
   var CAMPUS = {{ site.data.campus_types | jsonify }} || [];
+  var CDTS   = {{ site.data.cdts | jsonify }} || [];
 
   var DATA = [
     {%- for u in unis %}
@@ -124,7 +125,13 @@
 
     if (u.cdts && u.cdts.length) {
       body += '<p class="pyw-card__label">Training centres</p><ul class="pyw-card__list">' +
-        u.cdts.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
+        u.cdts.map(function (id) {
+          var c = null;
+          for (var i = 0; i < CDTS.length; i++) if (CDTS[i].id === id) c = CDTS[i];
+          return '<li>' + (c && c.website
+            ? '<a href="' + esc(c.website) + '">' + esc(c.label) + '</a>'
+            : esc(c ? c.label : id)) + '</li>';
+        }).join('') + '</ul>';
     }
 
     var foot = '<p class="pyw-card__more"><a href="' + esc(u.url) + '">Read the full write-up</a>' +

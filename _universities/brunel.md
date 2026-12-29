@@ -6,19 +6,18 @@ lat: 51.5326
 lng: -0.4738
 toc: false
 updated: 2026-12-22
-website: "https://www.brunel.ac.uk/study/courses/phd-mathematics"
 campus_type: [campus]
+website: "https://www.brunel.ac.uk/study/courses/phd-mathematics"
 funding:
-    - research-council
-    - project
+  - research-council
+  - project
 research:
-    - category: numerical
-      name: "Applied and numerical analysis"
-    - category: applied
-      name: "Mathematical physics and applied mathematics"
-    - category: prob-stat-or
-      name: "Financial mathematics and operational research"
-    - category: prob-stat-or
-      name: "Statristics and Data Science"
+  - category: applied
+    name: "Mathematical Physics and Applied Mathematics"
+  - category: numerical
+    name: "Applied and Numerical Analysis"
+  - category: prob-stat-or
+    name: "Financial Mathematics and Operational Research"
+  - category: prob-stat-or
+    name: "Statistics and Data Science"
 ---
-

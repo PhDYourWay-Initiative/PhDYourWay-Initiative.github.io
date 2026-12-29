@@ -1,0 +1,44 @@
+{%- comment -%} The "All universities" menu at the top of each university page {%- endcomment -%}
+{%- assign unis = site.universities | sort: "short" -%}
+
+<nav class="pyw-unitop__list" aria-label="All universities">
+  <details>
+    <summary>All universities</summary>
+
+    <div class="pyw-unitop__panel">
+      <ul class="pyw-unilist__items">
+        {%- for u in unis -%}
+          {%- comment -%} No research groups listed yet = under construction {%- endcomment %}
+        <li{% unless u.research.size > 0 %} class="pyw-unilist__empty"{% endunless %}>
+          {%- if u.url == page.url -%}
+            <span class="pyw-unilist__current" aria-current="page">{{ u.short }}{% unless u.research.size > 0 %}<span class="sr-only"> (under construction)</span>{% endunless %}</span>
+          {%- else -%}
+            <a href="{{ u.url | relative_url }}">{{ u.short }}{% unless u.research.size > 0 %}<span class="sr-only"> (under construction)</span>{% endunless %}</a>
+          {%- endif -%}
+        </li>
+        {%- endfor %}
+      </ul>
+
+      <p class="pyw-unilist__key">Grey = page under construction</p>
+      <p class="pyw-unilist__count">
+        <a href="{{ '/resources/phd/maths/applying-maths/all-universities/' | relative_url }}">View all {{ unis.size }} universities</a>
+      </p>
+    </div>
+  </details>
+</nav>
+
+<script>
+  /* Close the menu with Escape, or by clicking anywhere else */
+  (function () {
+    var menu = document.querySelector(".pyw-unitop__list details");
+    document.addEventListener("click", function (e) {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  })();
+</script>

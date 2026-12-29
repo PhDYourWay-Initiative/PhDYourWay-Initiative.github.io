@@ -35,5 +35,4 @@ research:
   - category: prob-stat-or
     name: "Statistical and Computational Modelling"
     department: CSM
-
 ---

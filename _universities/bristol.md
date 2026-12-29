@@ -5,16 +5,17 @@ city: "Bristol"
 lat: 51.4585
 lng: -2.6033
 toc: false
-website: "https://www.bristol.ac.uk/study/postgraduate/research/mathematics/"
+updated: 2026-12-22
 campus_type: [city]
+website: "https://www.bristol.ac.uk/study/postgraduate/research/mathematics/"
+cdts:
+  - qist
 funding:
-    - research-council
-    - cdt
-    - institutional
-    - named-scheme
-    - international
-cdts: 
-    - "Quantum Information Science and Technologies"
+  - research-council
+  - cdt
+  - institutional
+  - named-scheme
+  - international
 research:
   - category: pure
     name: "Algebra"
@@ -35,8 +36,6 @@ research:
   - category: pure
     name: "Quantum Chaos"
   - category: pure
-    name: "Quantum Computation and Quantum Information Theory"
-  - category: pure
     name: "Quantum Field Theory, Gravity and Holography"
   - category: pure
     name: "Random Matrix Theory"
@@ -47,15 +46,19 @@ research:
   - category: applied
     name: "Material Science, PDEs, Variational Problems and Applications"
   - category: applied
+    name: "Quantum Computation and Quantum Information Theory"
+  - category: applied
     name: "Soft and Biological Matter"
   - category: numerical
     name: "Monte Carlo Computation"
+  - category: numerical
+    name: "High-Dimensional and Highly-Structured Data"
+  - category: numerical
+    name: "Regression Methods"
   - category: prob-stat-or
     name: "Applied Probability and Probability Theory"
   - category: prob-stat-or
     name: "Bayesian Modelling and Analysis"
-  - category: numerical
-    name: "High-Dimensional and Highly-Structured Data"
   - category: prob-stat-or
     name: "Multiscale Methods"
   - category: prob-stat-or
@@ -63,9 +66,7 @@ research:
   - category: prob-stat-or
     name: "Nonparametric Regression"
   - category: prob-stat-or
-    name: "Optimisation under Uncertainty"
-  - category: numerical
-    name: "Regression Methods"
+    name: "Optimisation Under Uncertainty"
   - category: prob-stat-or
     name: "Scaling Limits"
   - category: prob-stat-or
@@ -76,6 +77,4 @@ research:
     name: "Statistical Signal Processing"
   - category: prob-stat-or
     name: "Time Series"
-updated: 2026-12-22
 ---
-
